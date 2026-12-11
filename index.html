@@ -1,0 +1,370 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>想和我去约会吗</title>
+<meta name="claude:search" content="A cute romantic invitation page for asking someone on a dinner date. The big question has two buttons: the yes button works, and the no button runs away from the cursor or finger and changes its label. Saying yes opens a small invitation card where the guest picks what to eat. Pink, playful, floating hearts; also known as a date proposal or runaway-button prank page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap">
+<style>
+/* Layout: one centered column, a beating heart above a huge question, pill buttons below, hearts drifting up behind. */
+:root {
+  --bg1: #ffe4ec;
+  --bg2: #ffc6d8;
+  --ink: #5c1a34;
+  --ink-soft: #8f4a63;
+  --accent: #e63e6d;
+  --accent-ink: #ffffff;
+  --card: #fff7f9;
+  --line: #f2aac1;
+  --shadow: rgba(230, 62, 109, 0.32);
+  --font-display: "ZCOOL KuaiLe", "Ma Shan Zheng", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg1: #2b0f1e;
+    --bg2: #4a1a33;
+    --ink: #ffe4ec;
+    --ink-soft: #f2a9c0;
+    --accent: #ff6f93;
+    --accent-ink: #3a0f22;
+    --card: #3a1429;
+    --line: #7a3453;
+    --shadow: rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg1: #2b0f1e;
+  --bg2: #4a1a33;
+  --ink: #ffe4ec;
+  --ink-soft: #f2a9c0;
+  --accent: #ff6f93;
+  --accent-ink: #3a0f22;
+  --card: #3a1429;
+  --line: #7a3453;
+  --shadow: rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+html { box-sizing: border-box; height: 100%; }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  min-height: 100%;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding-block: 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background-color: var(--bg1);
+  background-image: linear-gradient(160deg, var(--bg1), var(--bg2));
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.hearts { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.hearts span {
+  position: absolute;
+  top: 0;
+  color: var(--accent);
+  animation: drift linear infinite;
+}
+.hearts svg, .burst svg { width: 100%; height: 100%; display: block; fill: currentColor; }
+@keyframes drift {
+  from { transform: translateY(108vh) rotate(-12deg); }
+  to { transform: translateY(-14vh) rotate(12deg); }
+}
+
+.stage { position: relative; z-index: 1; width: min(100%, 34rem); min-width: 0; text-align: center; }
+.page { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; animation: rise 0.6s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+.big-heart { width: 84px; height: 84px; color: var(--accent); animation: beat 1.4s ease-in-out infinite; filter: drop-shadow(0 8px 14px var(--shadow)); }
+.big-heart svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.14); } 28% { transform: scale(1); } 42% { transform: scale(1.1); } 56% { transform: scale(1); } }
+
+.kicker { margin: 0; font-size: 0.85rem; letter-spacing: 0.28em; color: var(--ink-soft); }
+h1, h2 { margin: 0; font-family: var(--font-display); font-weight: 400; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: clamp(2.7rem, 13.5vw, 5.4rem); }
+h1 em, h2 em { font-style: normal; color: var(--accent); }
+h2 { font-size: clamp(2.2rem, 10vw, 3.6rem); }
+h2:focus { outline: none; }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.1rem 1.6rem; margin-top: 1.2rem; min-height: 5rem; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.btn {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 0.85rem 2.2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+#yes {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 10px 24px var(--shadow);
+  transform: scale(var(--grow, 1));
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.2s;
+}
+#yes:hover { box-shadow: 0 14px 30px var(--shadow); }
+#noSlot { display: block; }
+#no {
+  background: var(--card);
+  color: var(--ink-soft);
+  border-color: var(--line);
+  font-weight: 500;
+  z-index: 5;
+  transition: left 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), top 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.hint { margin: 0; min-height: 1.6em; font-size: 0.95rem; color: var(--ink-soft); }
+
+.lead { margin: 0; font-size: 1.1rem; color: var(--ink-soft); text-wrap: balance; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+.chip {
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 500;
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+}
+.chip:hover { transform: translateY(-2px); border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+.ticket {
+  width: min(100%, 24rem);
+  margin-top: 0.6rem;
+  padding: 1.4rem 1.5rem 1.2rem;
+  background: var(--card);
+  border: 2px dashed var(--line);
+  border-radius: 22px;
+  text-align: left;
+  box-shadow: 0 14px 30px var(--shadow);
+}
+.ticket-title { margin: 0 0 0.6rem; font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); }
+.ticket dl { margin: 0; }
+.ticket dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px dashed var(--line); }
+.ticket dt { color: var(--ink-soft); flex: none; }
+.ticket dd { margin: 0; font-weight: 700; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.sign { margin: 0.9rem 0 0; text-align: right; color: var(--ink-soft); font-size: 0.95rem; }
+
+.burst { position: fixed; z-index: 20; pointer-events: none; color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .big-heart, .page { animation: none; }
+  #no, #yes, .chip { transition-duration: 0.01s; }
+  .hearts { display: none; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="h" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+</svg>
+
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<main class="stage">
+  <section class="page" id="ask">
+    <div class="big-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#h"/></svg></div>
+    <p class="kicker">给你的一个小问题</p>
+    <h1 id="title">想和我去<em>约会</em>吗？</h1>
+    <div class="actions">
+      <button class="btn" id="yes" type="button">我愿意</button>
+      <span id="noSlot"><button class="btn" id="no" type="button">不要</button></span>
+    </div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </section>
+
+  <section class="page" id="done" hidden>
+    <h2 id="doneTitle" tabindex="-1">太好啦，<em>说定了</em></h2>
+    <p class="lead" id="pick">那我们一起去吃顿好吃的吧，想吃什么，点一个。</p>
+    <div class="chips" id="chips" role="group" aria-label="想吃什么">
+      <button class="chip" type="button" aria-pressed="false" data-food="火锅">火锅</button>
+      <button class="chip" type="button" aria-pressed="false" data-food="日料">日料</button>
+      <button class="chip" type="button" aria-pressed="false" data-food="烤肉">烤肉</button>
+      <button class="chip" type="button" aria-pressed="false" data-food="西餐">西餐</button>
+      <button class="chip" type="button" aria-pressed="false" data-food="甜品">甜品</button>
+    </div>
+    <div class="ticket">
+      <p class="ticket-title">约会邀请</p>
+      <dl>
+        <div><dt>时间</dt><dd id="when"></dd></div>
+        <div><dt>地点</dt><dd id="where"></dd></div>
+        <div><dt>想吃</dt><dd id="food">你来选</dd></div>
+      </dl>
+      <p class="sign">—— <span id="sign"></span></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  // 在这里改成你们的真实安排
+  var CONFIG = {
+    when: '这周六 晚上 6:30',
+    where: '到时候我去接你',
+    sign: '爱你的我'
+  };
+
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#h"/></svg>';
+  var $ = function (id) { return document.getElementById(id); };
+  var yes = $('yes'), no = $('no'), slot = $('noSlot'), hint = $('hint');
+  var ask = $('ask'), done = $('done'), title = $('title');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  $('when').textContent = CONFIG.when;
+  $('where').textContent = CONFIG.where;
+  $('sign').textContent = CONFIG.sign;
+
+  // floating background hearts
+  if (!reduce) {
+    var bg = $('hearts');
+    for (var i = 0; i < 16; i++) {
+      var s = document.createElement('span');
+      var size = 14 + Math.random() * 26;
+      s.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + size + 'px;height:' + size + 'px;' +
+        'animation-duration:' + (9 + Math.random() * 10) + 's;animation-delay:' + (-Math.random() * 18) + 's;' +
+        'opacity:' + (0.22 + Math.random() * 0.3);
+      s.innerHTML = HEART;
+      bg.appendChild(s);
+    }
+  }
+
+  // keep the layout slot the size of the original button
+  var fled = false;
+  function sizeSlot() {
+    if (fled) return;
+    slot.style.width = ''; slot.style.height = '';
+    slot.style.width = no.offsetWidth + 'px';
+    slot.style.height = no.offsetHeight + 'px';
+  }
+  sizeSlot();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeSlot);
+
+  var attempts = 0, lastFlee = 0;
+  var hints = ['', '', '诶，别躲呀', '右边那个才是正确答案', '你点不到的啦', '还是点“我愿意”吧', '它跑得比你快哦', '好啦，答应我嘛'];
+
+  function inflate(r, p) { return { left: r.left - p, top: r.top - p, right: r.right + p, bottom: r.bottom + p }; }
+  function overlap(a, b) { return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
+
+  function flee(px, py) {
+    var now = Date.now();
+    if (now - lastFlee < 160) return;
+    lastFlee = now;
+
+    if (!fled) {
+      var r0 = no.getBoundingClientRect();
+      no.style.transition = 'none';
+      no.style.position = 'fixed';
+      no.style.margin = '0';
+      no.style.left = r0.left + 'px';
+      no.style.top = r0.top + 'px';
+      fled = true;
+      no.textContent = '再考虑一下嘛';
+      void no.offsetWidth;
+      no.style.transition = '';
+    }
+
+    attempts++;
+    var w = no.offsetWidth, h = no.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var minX = 16, maxX = Math.max(minX, vw - w - 16);
+    var minY = 28, maxY = Math.max(minY, vh - h - 28);
+    var cur = no.getBoundingClientRect();
+    if (px == null) { px = cur.left + cur.width / 2; py = cur.top + cur.height / 2; }
+
+    var avoid = [inflate(yes.getBoundingClientRect(), 14), inflate(title.getBoundingClientRect(), 4)];
+    var best = null, bestD = -1;
+    for (var t = 0; t < 60; t++) {
+      var x = minX + Math.random() * (maxX - minX);
+      var y = minY + Math.random() * (maxY - minY);
+      var box = { left: x, top: y, right: x + w, bottom: y + h };
+      var hit = false;
+      for (var k = 0; k < avoid.length; k++) { if (overlap(box, avoid[k])) { hit = true; break; } }
+      if (hit) continue;
+      var d = Math.hypot(x + w / 2 - px, y + h / 2 - py);
+      if (d > bestD) { bestD = d; best = { x: x, y: y }; }
+      if (d > Math.min(vw, vh) * 0.45) break;
+    }
+    if (!best) best = { x: minX + Math.random() * (maxX - minX), y: maxY };
+    no.style.left = best.x + 'px';
+    no.style.top = best.y + 'px';
+
+    var grow = Math.min(1 + attempts * 0.05, 1.5);
+    yes.style.setProperty('--grow', grow);
+    hint.textContent = hints[Math.min(attempts, hints.length - 1)];
+  }
+
+  no.addEventListener('pointerenter', function (e) { flee(e.clientX, e.clientY); });
+  no.addEventListener('pointerdown', function (e) { e.preventDefault(); flee(e.clientX, e.clientY); });
+  no.addEventListener('focus', function () { flee(); });
+  no.addEventListener('click', function (e) { e.preventDefault(); flee(e.clientX, e.clientY); });
+
+  // the button also backs away as the mouse gets close
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || ask.hidden) return;
+    var r = no.getBoundingClientRect();
+    var dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+    var dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+    if (Math.hypot(dx, dy) < 90) flee(e.clientX, e.clientY);
+  });
+
+  window.addEventListener('resize', function () {
+    if (!fled) { sizeSlot(); return; }
+    var w = no.offsetWidth, h = no.offsetHeight;
+    var x = Math.min(Math.max(16, parseFloat(no.style.left) || 16), Math.max(16, window.innerWidth - w - 16));
+    var y = Math.min(Math.max(28, parseFloat(no.style.top) || 28), Math.max(28, window.innerHeight - h - 28));
+    no.style.left = x + 'px';
+    no.style.top = y + 'px';
+  });
+
+  function burst(cx, cy) {
+    if (reduce) return;
+    for (var i = 0; i < 30; i++) {
+      var el = document.createElement('div');
+      var size = 14 + Math.random() * 22;
+      el.className = 'burst';
+      el.style.cssText = 'left:' + (cx - size / 2) + 'px;top:' + (cy - size / 2) + 'px;width:' + size + 'px;height:' + size + 'px;';
+      el.innerHTML = HEART;
+      document.body.appendChild(el);
+      var ang = Math.random() * Math.PI * 2;
+      var dist = 90 + Math.random() * 220;
+      var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 60;
+      var rot = (Math.random() - 0.5) * 120;
+      var a = el.animate([
+        { transform: 'translate(0,0) scale(0.4) rotate(0deg)', opacity: 1 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1) rotate(' + rot + 'deg)', opacity: 0 }
+      ], { duration: 900 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.3,1)' });
+      a.onfinish = (function (n) { return function () { n.remove(); }; })(el);
+    }
+  }
+
+  yes.addEventListener('click', function () {
+    var r = yes.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2);
+    ask.hidden = true;
+    done.hidden = false;
+    $('doneTitle').focus({ preventScroll: true });
+  });
+
+  var chips = document.querySelectorAll('.chip');
+  Array.prototype.forEach.call(chips, function (chip) {
+    chip.addEventListener('click', function () {
+      Array.prototype.forEach.call(chips, function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      var food = chip.getAttribute('data-food');
+      $('food').textContent = food;
+      $('pick').textContent = '好，就吃' + food + '。我来订位，你负责好好打扮。';
+    });
+  });
+})();
+</script>
+
+</body></html>
