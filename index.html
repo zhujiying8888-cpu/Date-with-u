@@ -98,6 +98,7 @@ h1 { font-size: clamp(2.7rem, 13.5vw, 5.4rem); }
 h2 { font-size: clamp(2rem, 9.5vw, 3.4rem); }
 h1 em, h2 em { font-style: normal; color: var(--accent); }
 h2:focus { outline: none; }
+#pickTitle { font-size: clamp(1.2rem, 7.6vw, 2.6rem); white-space: nowrap; }
 
 .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.1rem 1.6rem; margin-top: 1.2rem; min-height: 5rem; }
 button { font: inherit; cursor: pointer; }
@@ -219,7 +220,14 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outli
   font-size: 1.15rem;
   font-variant-numeric: tabular-nums;
 }
-.time-input { margin-top: 0.8rem; }
+.time-input {
+  display: block;
+  width: auto;
+  min-width: 8.5rem;
+  margin: 0;
+  padding: calc(0.55rem - 2px) calc(0.8rem - 2px);
+  font-size: calc(1.15rem - 2px);
+}
 
 .summary {
   width: min(100%, 26rem);
@@ -350,12 +358,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outli
 
     <div class="panel">
       <label class="panel-label" for="timeInput">见面时间</label>
-      <div class="time-row" id="timeChips">
-        <button class="chip" type="button" data-t="12:00" aria-pressed="false">中午 12:00</button>
-        <button class="chip" type="button" data-t="15:00" aria-pressed="false">下午 15:00</button>
-        <button class="chip" type="button" data-t="18:00" aria-pressed="false">傍晚 18:00</button>
-        <button class="chip" type="button" data-t="19:00" aria-pressed="false">晚上 19:00</button>
-      </div>
       <input class="time-input" id="timeInput" type="time" value="18:00">
     </div>
 
@@ -375,7 +377,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outli
       <button class="food" type="button" aria-pressed="false" data-f="日料">日料</button>
       <button class="food" type="button" aria-pressed="false" data-f="火锅">火锅</button>
       <button class="food" type="button" aria-pressed="false" data-f="烤肉">烤肉</button>
-      <button class="food" type="button" aria-pressed="false" data-f="港点">港点</button>
+      <button class="food" type="button" aria-pressed="false" data-f="粤菜">粤菜</button>
       <button class="food" type="button" aria-pressed="false" data-f="川菜">川菜</button>
       <button class="food" type="button" aria-pressed="false" data-f="甜品">甜品</button>
       <button class="food" type="button" aria-pressed="false" data-f="韩料">韩料</button>
@@ -449,7 +451,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outli
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeSlot);
 
   var attempts = 0, lastFlee = 0;
-  var hints = ['', '', '诶，别躲呀', '右边那个才是正确答案', '你点不到的啦', '还是点“我愿意”吧', '它跑得比你快哦', '好啦，答应我嘛'];
+  var hints = ['', '', '诶，别躲呀', '左边那个才是正确答案', '你点不到的啦', '还是点“我愿意”吧', '它跑得比你快哦', '好啦，答应我嘛'];
 
   function inflate(r, p) { return { left: r.left - p, top: r.top - p, right: r.right + p, bottom: r.bottom + p }; }
   function overlap(a, b) { return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
@@ -568,8 +570,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outli
   var WEEK = '日一二三四五六';
   var grid = $('calGrid'), prevM = $('prevM'), nextM = $('nextM');
   var timeInput = $('timeInput'), sumText = $('sumText'), toFood = $('toFood');
-  var chips = document.querySelectorAll('#timeChips .chip');
-
   function renderCal() {
     $('calTitle').textContent = view.y + '年' + (view.m + 1) + '月';
     grid.innerHTML = '';
@@ -610,12 +610,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outli
     toFood.disabled = !sel || !t;
   }
 
-  function syncChips() {
-    Array.prototype.forEach.call(chips, function (c) {
-      c.setAttribute('aria-pressed', c.getAttribute('data-t') === timeInput.value ? 'true' : 'false');
-    });
-  }
-
   prevM.addEventListener('click', function () {
     view.m--; if (view.m < 0) { view.m = 11; view.y--; }
     renderCal();
@@ -631,14 +625,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outli
     renderCal();
     summary();
   });
-  Array.prototype.forEach.call(chips, function (c) {
-    c.addEventListener('click', function () {
-      timeInput.value = c.getAttribute('data-t');
-      syncChips();
-      summary();
-    });
-  });
-  timeInput.addEventListener('input', function () { syncChips(); summary(); });
+  timeInput.addEventListener('input', summary);
   toFood.addEventListener('click', function () { show(pick, food, 'foodTitle'); });
 
   /* ---------- 第四页：吃什么 ---------- */
@@ -863,14 +850,12 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outli
     otherWrap.hidden = true;
     Array.prototype.forEach.call(foodBtns, function (x) { x.setAttribute('aria-pressed', 'false'); });
     renderCal();
-    syncChips();
     summary();
     updateFoodBtn();
     show(fin, thanks, 'thanksTitle');
   });
 
   renderCal();
-  syncChips();
   summary();
   updateFoodBtn();
 })();
