@@ -1,12 +1,15 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>想和我去约会吗</title>
-<meta name="claude:search" content="A cute romantic invitation page for asking someone on a dinner date. The big question has two buttons: the yes button works, and the no button runs away from the cursor or finger and changes its label. Saying yes opens a small invitation card where the guest picks what to eat. Pink, playful, floating hearts; also known as a date proposal or runaway-button prank page.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap"></noscript>
 <style>
-/* Layout: one centered column, a beating heart above a huge question, pill buttons below, hearts drifting up behind. */
+/* Layout: one centered column. Five pages in sequence: question, thank-you, date and time, food grid, final summary with a shareable card. */
 :root {
   --bg1: #ffe4ec;
   --bg2: #ffc6d8;
@@ -17,6 +20,7 @@
   --card: #fff7f9;
   --line: #f2aac1;
   --shadow: rgba(230, 62, 109, 0.32);
+  --shadow-soft: rgba(230, 62, 109, 0.16);
   --font-display: "ZCOOL KuaiLe", "Ma Shan Zheng", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
 }
@@ -31,6 +35,7 @@
     --card: #3a1429;
     --line: #7a3453;
     --shadow: rgba(0, 0, 0, 0.45);
+    --shadow-soft: rgba(0, 0, 0, 0.3);
     color-scheme: dark;
   }
 }
@@ -44,9 +49,11 @@
   --card: #3a1429;
   --line: #7a3453;
   --shadow: rgba(0, 0, 0, 0.45);
+  --shadow-soft: rgba(0, 0, 0, 0.3);
   color-scheme: dark;
 }
 
+[hidden] { display: none !important; }
 html { box-sizing: border-box; height: 100%; }
 *, *::before, *::after { box-sizing: inherit; }
 body {
@@ -59,20 +66,17 @@ body {
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   background-color: var(--bg1);
   background-image: linear-gradient(160deg, var(--bg1), var(--bg2));
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   overflow-x: hidden;
 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .hearts { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.hearts span {
-  position: absolute;
-  top: 0;
-  color: var(--accent);
-  animation: drift linear infinite;
-}
+.hearts span { position: absolute; top: 0; color: var(--accent); animation: drift linear infinite; }
 .hearts svg, .burst svg { width: 100%; height: 100%; display: block; fill: currentColor; }
 @keyframes drift {
   from { transform: translateY(108vh) rotate(-12deg); }
@@ -88,15 +92,16 @@ body {
 @keyframes beat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.14); } 28% { transform: scale(1); } 42% { transform: scale(1.1); } 56% { transform: scale(1); } }
 
 .kicker { margin: 0; font-size: 0.85rem; letter-spacing: 0.28em; color: var(--ink-soft); }
-h1, h2 { margin: 0; font-family: var(--font-display); font-weight: 400; text-wrap: balance; line-height: 1.2; }
+.sub { margin: -0.3rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
+h1, h2 { margin: 0; font-family: var(--font-display); font-weight: 400; text-wrap: balance; line-height: 1.25; }
 h1 { font-size: clamp(2.7rem, 13.5vw, 5.4rem); }
+h2 { font-size: clamp(2rem, 9.5vw, 3.4rem); }
 h1 em, h2 em { font-style: normal; color: var(--accent); }
-h2 { font-size: clamp(2.2rem, 10vw, 3.6rem); }
 h2:focus { outline: none; }
 
 .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.1rem 1.6rem; margin-top: 1.2rem; min-height: 5rem; }
 button { font: inherit; cursor: pointer; }
-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .btn {
   border: 2px solid transparent;
   border-radius: 999px;
@@ -106,14 +111,28 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   line-height: 1.2;
   white-space: nowrap;
 }
-#yes {
+.btn-main {
   background: var(--accent);
   color: var(--accent-ink);
   box-shadow: 0 10px 24px var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-main:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 30px var(--shadow); }
+.btn-main:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.6rem 1.7rem;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--ink); }
+#yes {
   transform: scale(var(--grow, 1));
   transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.2s;
 }
-#yes:hover { box-shadow: 0 14px 30px var(--shadow); }
+#yes:hover { transform: scale(var(--grow, 1)); }
 #noSlot { display: block; }
 #no {
   background: var(--card);
@@ -125,45 +144,166 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 }
 .hint { margin: 0; min-height: 1.6em; font-size: 0.95rem; color: var(--ink-soft); }
 
-.lead { margin: 0; font-size: 1.1rem; color: var(--ink-soft); text-wrap: balance; }
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+#thanks .actions, .page > .btn-main, .page > .btn-ghost { margin-top: 0.4rem; }
+#thanks .actions { min-height: 0; }
+
+/* page 3: date and time */
+.panel {
+  width: min(100%, 26rem);
+  padding: 1rem 1rem 1.1rem;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  text-align: left;
+  box-shadow: 0 10px 24px var(--shadow-soft);
+}
+.panel-label { display: block; margin: 0 0 0.6rem; font-size: 0.85rem; letter-spacing: 0.2em; color: var(--ink-soft); }
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.4rem; }
+.cal-title { font-family: var(--font-display); font-size: 1.55rem; }
+.nav {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.nav:hover:not(:disabled) { border-color: var(--accent); }
+.nav:disabled { opacity: 0.3; cursor: default; }
+.cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+.cal-week span { padding: 0.2rem 0; font-size: 0.8rem; color: var(--ink-soft); }
+.day-empty { aspect-ratio: 1; }
+.day {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.15s, border-color 0.15s;
+}
+.day:hover:not(:disabled) { border-color: var(--accent); }
+.day.today { border-color: var(--line); }
+.day[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.day:disabled { opacity: 0.28; cursor: default; }
+
+.time-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .chip {
   border: 2px solid var(--line);
   background: var(--card);
   color: var(--ink);
   border-radius: 999px;
-  padding: 0.5rem 1.2rem;
+  padding: 0.35rem 0.95rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+  transition: border-color 0.2s, background 0.2s;
 }
-.chip:hover { transform: translateY(-2px); border-color: var(--accent); }
+.chip:hover { border-color: var(--accent); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.time-input, .other-input {
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.time-input { margin-top: 0.8rem; }
 
-.ticket {
-  width: min(100%, 24rem);
-  margin-top: 0.6rem;
-  padding: 1.4rem 1.5rem 1.2rem;
+.summary {
+  width: min(100%, 26rem);
+  padding: 1rem 1rem;
   background: var(--card);
   border: 2px dashed var(--line);
   border-radius: 22px;
-  text-align: left;
-  box-shadow: 0 14px 30px var(--shadow);
+  text-align: center;
+  box-shadow: 0 14px 30px var(--shadow-soft);
 }
-.ticket-title { margin: 0 0 0.6rem; font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); }
-.ticket dl { margin: 0; }
-.ticket dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px dashed var(--line); }
-.ticket dt { color: var(--ink-soft); flex: none; }
-.ticket dd { margin: 0; font-weight: 700; text-align: right; min-width: 0; overflow-wrap: anywhere; }
-.sign { margin: 0.9rem 0 0; text-align: right; color: var(--ink-soft); font-size: 0.95rem; }
+.sum-line { margin: 0; font-size: clamp(0.74rem, 3.8vw, 1.05rem); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sum-label { color: var(--ink-soft); }
+.sum-text { font-family: var(--font-display); color: var(--accent); }
+
+/* page 4: food grid */
+.food-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; width: min(100%, 26rem); }
+.food {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 6vw, 1.7rem);
+  box-shadow: 0 8px 18px var(--shadow-soft);
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+.food:hover { transform: translateY(-2px); border-color: var(--accent); }
+.food[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.other-wrap { width: min(100%, 26rem); }
+.other-input { text-align: center; }
+
+/* page 5: final summary */
+.ticket {
+  width: min(100%, 26rem);
+  padding: 0.3rem 1.2rem;
+  background: var(--card);
+  border: 2px dashed var(--line);
+  border-radius: 22px;
+  box-shadow: 0 14px 30px var(--shadow-soft);
+}
+.row { padding: 0.8rem 0; border-bottom: 2px dashed var(--line); }
+.row:last-child { border-bottom: 0; }
+.row-label { display: block; font-size: 0.8rem; letter-spacing: 0.3em; color: var(--ink-soft); }
+.row-value { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 7vw, 2rem); line-height: 1.3; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+/* card preview overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));
+  background: rgba(40, 10, 25, 0.62);
+  overflow: auto;
+}
+.sheet {
+  width: min(100%, 24rem);
+  max-height: 100%;
+  overflow: auto;
+  padding: 1rem;
+  background: var(--card);
+  border-radius: 24px;
+  text-align: center;
+}
+.sheet img { display: block; width: 100%; max-height: 62vh; object-fit: contain; border-radius: 14px; }
+.tip { margin: 0.7rem 0; font-size: 0.9rem; color: var(--ink-soft); }
+.sheet-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.sheet-actions .btn { font-size: 1rem; padding: 0.55rem 1.3rem; }
 
 .burst { position: fixed; z-index: 20; pointer-events: none; color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
   .big-heart, .page { animation: none; }
-  #no, #yes, .chip { transition-duration: 0.01s; }
+  #no, #yes, .chip, .day, .btn-main, .food { transition-duration: 0.01s; }
   .hearts { display: none; }
 }
 </style>
+</head>
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="h" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
@@ -172,59 +312,118 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 <div class="hearts" id="hearts" aria-hidden="true"></div>
 
 <main class="stage">
+  <!-- 第一页 -->
   <section class="page" id="ask">
     <div class="big-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#h"/></svg></div>
     <p class="kicker">给你的一个小问题</p>
     <h1 id="title">想和我去<em>约会</em>吗？</h1>
     <div class="actions">
-      <button class="btn" id="yes" type="button">我愿意</button>
+      <button class="btn btn-main" id="yes" type="button">我愿意</button>
       <span id="noSlot"><button class="btn" id="no" type="button">不要</button></span>
     </div>
     <p class="hint" id="hint" aria-live="polite"></p>
   </section>
 
-  <section class="page" id="done" hidden>
-    <h2 id="doneTitle" tabindex="-1">太好啦，<em>说定了</em></h2>
-    <p class="lead" id="pick">那我们一起去吃顿好吃的吧，想吃什么，点一个。</p>
-    <div class="chips" id="chips" role="group" aria-label="想吃什么">
-      <button class="chip" type="button" aria-pressed="false" data-food="火锅">火锅</button>
-      <button class="chip" type="button" aria-pressed="false" data-food="日料">日料</button>
-      <button class="chip" type="button" aria-pressed="false" data-food="烤肉">烤肉</button>
-      <button class="chip" type="button" aria-pressed="false" data-food="西餐">西餐</button>
-      <button class="chip" type="button" aria-pressed="false" data-food="甜品">甜品</button>
+  <!-- 第二页 -->
+  <section class="page" id="thanks" hidden>
+    <div class="big-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#h"/></svg></div>
+    <h2 id="thanksTitle" tabindex="-1">谢谢你，让一个普通的日子提前变得<em>特别</em></h2>
+    <div class="actions">
+      <button class="btn btn-main" id="toPick" type="button">好啦好啦，选日子</button>
     </div>
+  </section>
+
+  <!-- 第三页 -->
+  <section class="page" id="pick" hidden>
+    <h2 id="pickTitle" tabindex="-1">选一个值得<em>倒数</em>的日子吧</h2>
+
+    <div class="panel">
+      <span class="panel-label">约会日期</span>
+      <div class="cal-head">
+        <button class="nav" id="prevM" type="button" aria-label="上个月">‹</button>
+        <div class="cal-title" id="calTitle" aria-live="polite"></div>
+        <button class="nav" id="nextM" type="button" aria-label="下个月">›</button>
+      </div>
+      <div class="cal-week" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <div class="panel">
+      <label class="panel-label" for="timeInput">见面时间</label>
+      <div class="time-row" id="timeChips">
+        <button class="chip" type="button" data-t="12:00" aria-pressed="false">中午 12:00</button>
+        <button class="chip" type="button" data-t="15:00" aria-pressed="false">下午 15:00</button>
+        <button class="chip" type="button" data-t="18:00" aria-pressed="false">傍晚 18:00</button>
+        <button class="chip" type="button" data-t="19:00" aria-pressed="false">晚上 19:00</button>
+      </div>
+      <input class="time-input" id="timeInput" type="time" value="18:00">
+    </div>
+
+    <div class="summary">
+      <p class="sum-line"><span class="sum-label">我们的约会：</span><span class="sum-text" id="sumText" aria-live="polite">先选一个日子吧</span></p>
+    </div>
+
+    <button class="btn btn-main" id="toFood" type="button" disabled>就这个日期，选选吃什么</button>
+  </section>
+
+  <!-- 第四页 -->
+  <section class="page" id="food" hidden>
+    <h2 id="foodTitle" tabindex="-1">约会去<em>吃什么</em></h2>
+    <p class="sub">认真选，毕竟快乐要从胃开始</p>
+    <div class="food-grid" id="foodGrid" role="group" aria-label="餐饮品类">
+      <button class="food" type="button" aria-pressed="false" data-f="西餐">西餐</button>
+      <button class="food" type="button" aria-pressed="false" data-f="日料">日料</button>
+      <button class="food" type="button" aria-pressed="false" data-f="火锅">火锅</button>
+      <button class="food" type="button" aria-pressed="false" data-f="烤肉">烤肉</button>
+      <button class="food" type="button" aria-pressed="false" data-f="港点">港点</button>
+      <button class="food" type="button" aria-pressed="false" data-f="川菜">川菜</button>
+      <button class="food" type="button" aria-pressed="false" data-f="甜品">甜品</button>
+      <button class="food" type="button" aria-pressed="false" data-f="韩料">韩料</button>
+      <button class="food" type="button" aria-pressed="false" data-f="其他">其他</button>
+    </div>
+    <div class="other-wrap" id="otherWrap" hidden>
+      <label class="sr-only" for="otherInput">想吃的东西</label>
+      <input class="other-input" id="otherInput" type="text" maxlength="12" placeholder="想吃什么，写在这里" autocomplete="off">
+    </div>
+    <button class="btn btn-main" id="toFinal" type="button" disabled>就爱这一口</button>
+  </section>
+
+  <!-- 第五页 -->
+  <section class="page" id="final" hidden>
+    <h2 id="finalTitle" tabindex="-1">很期待我们的<em>约会</em></h2>
     <div class="ticket">
-      <p class="ticket-title">约会邀请</p>
-      <dl>
-        <div><dt>时间</dt><dd id="when"></dd></div>
-        <div><dt>地点</dt><dd id="where"></dd></div>
-        <div><dt>想吃</dt><dd id="food">你来选</dd></div>
-      </dl>
-      <p class="sign">—— <span id="sign"></span></p>
+      <div class="row"><span class="row-label">日期</span><span class="row-value" id="fDate"></span></div>
+      <div class="row"><span class="row-label">时间</span><span class="row-value" id="fTime"></span></div>
+      <div class="row"><span class="row-label">想吃</span><span class="row-value" id="fFood"></span></div>
     </div>
+    <p class="sub">和你见面这件事，光想想就很开心</p>
+    <button class="btn btn-main" id="makeCard" type="button">生成约会卡片</button>
+    <button class="btn btn-ghost" id="redo" type="button">重新填写一次</button>
   </section>
 </main>
 
+<div class="overlay" id="cardOverlay" role="dialog" aria-modal="true" aria-label="约会卡片" hidden>
+  <div class="sheet">
+    <img id="cardImg" alt="约会卡片">
+    <p class="tip">长按图片，可以保存到相册或发给朋友</p>
+    <div class="sheet-actions">
+      <button class="btn btn-main" id="shareBtn" type="button" hidden>分享图片</button>
+      <button class="btn btn-main" id="saveBtn" type="button">保存图片</button>
+      <button class="btn btn-ghost" id="closeCard" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
-  // 在这里改成你们的真实安排
-  var CONFIG = {
-    when: '这周六 晚上 6:30',
-    where: '到时候我去接你',
-    sign: '爱你的我'
-  };
-
   var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#h"/></svg>';
   var $ = function (id) { return document.getElementById(id); };
   var yes = $('yes'), no = $('no'), slot = $('noSlot'), hint = $('hint');
-  var ask = $('ask'), done = $('done'), title = $('title');
+  var ask = $('ask'), thanks = $('thanks'), pick = $('pick'), food = $('food'), fin = $('final');
+  var title = $('title');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  $('when').textContent = CONFIG.when;
-  $('where').textContent = CONFIG.where;
-  $('sign').textContent = CONFIG.sign;
-
-  // floating background hearts
+  /* ---------- 背景爱心 ---------- */
   if (!reduce) {
     var bg = $('hearts');
     for (var i = 0; i < 16; i++) {
@@ -238,7 +437,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     }
   }
 
-  // keep the layout slot the size of the original button
+  /* ---------- 第一页：逃跑的“不要” ---------- */
   var fled = false;
   function sizeSlot() {
     if (fled) return;
@@ -298,8 +497,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     no.style.left = best.x + 'px';
     no.style.top = best.y + 'px';
 
-    var grow = Math.min(1 + attempts * 0.05, 1.5);
-    yes.style.setProperty('--grow', grow);
+    yes.style.setProperty('--grow', Math.min(1 + attempts * 0.05, 1.5));
     hint.textContent = hints[Math.min(attempts, hints.length - 1)];
   }
 
@@ -308,7 +506,6 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   no.addEventListener('focus', function () { flee(); });
   no.addEventListener('click', function (e) { e.preventDefault(); flee(e.clientX, e.clientY); });
 
-  // the button also backs away as the mouse gets close
   document.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse' || ask.hidden) return;
     var r = no.getBoundingClientRect();
@@ -347,24 +544,336 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     }
   }
 
+  /* ---------- 页面切换 ---------- */
+  function show(from, to, headingId) {
+    from.hidden = true;
+    to.hidden = false;
+    window.scrollTo(0, 0);
+    $(headingId).focus({ preventScroll: true });
+  }
+
   yes.addEventListener('click', function () {
     var r = yes.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2);
-    ask.hidden = true;
-    done.hidden = false;
-    $('doneTitle').focus({ preventScroll: true });
+    show(ask, thanks, 'thanksTitle');
   });
+  $('toPick').addEventListener('click', function () { show(thanks, pick, 'pickTitle'); });
 
-  var chips = document.querySelectorAll('.chip');
-  Array.prototype.forEach.call(chips, function (chip) {
-    chip.addEventListener('click', function () {
-      Array.prototype.forEach.call(chips, function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-      var food = chip.getAttribute('data-food');
-      $('food').textContent = food;
-      $('pick').textContent = '好，就吃' + food + '。我来订位，你负责好好打扮。';
+  /* ---------- 第三页：日历 + 时间 + 汇总 ---------- */
+  var now0 = new Date();
+  var today = new Date(now0.getFullYear(), now0.getMonth(), now0.getDate());
+  var view = { y: today.getFullYear(), m: today.getMonth() };
+  var sel = null;
+  var DEFAULT_TIME = '18:00';
+  var WEEK = '日一二三四五六';
+  var grid = $('calGrid'), prevM = $('prevM'), nextM = $('nextM');
+  var timeInput = $('timeInput'), sumText = $('sumText'), toFood = $('toFood');
+  var chips = document.querySelectorAll('#timeChips .chip');
+
+  function renderCal() {
+    $('calTitle').textContent = view.y + '年' + (view.m + 1) + '月';
+    grid.innerHTML = '';
+    var first = new Date(view.y, view.m, 1).getDay();
+    var days = new Date(view.y, view.m + 1, 0).getDate();
+    var d, el;
+    for (d = 0; d < first; d++) {
+      el = document.createElement('span');
+      el.className = 'day-empty';
+      grid.appendChild(el);
+    }
+    for (d = 1; d <= days; d++) {
+      var date = new Date(view.y, view.m, d);
+      el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'day' + (date.getTime() === today.getTime() ? ' today' : '');
+      el.textContent = d;
+      el.setAttribute('data-d', d);
+      el.setAttribute('aria-label', (view.m + 1) + '月' + d + '日');
+      el.disabled = date < today;
+      var on = !!sel && sel.y === view.y && sel.m === view.m && sel.d === d;
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      grid.appendChild(el);
+    }
+    var idx = view.y * 12 + view.m, base = today.getFullYear() * 12 + today.getMonth();
+    prevM.disabled = idx <= base;
+    nextM.disabled = idx >= base + 24;
+  }
+
+  function dateText() {
+    if (!sel) return '';
+    return sel.y + '年' + (sel.m + 1) + '月' + sel.d + '日 星期' + WEEK.charAt(new Date(sel.y, sel.m, sel.d).getDay());
+  }
+
+  function summary() {
+    var t = timeInput.value;
+    sumText.textContent = sel ? dateText() + (t ? ' ' + t : '') : '先选一个日子吧';
+    toFood.disabled = !sel || !t;
+  }
+
+  function syncChips() {
+    Array.prototype.forEach.call(chips, function (c) {
+      c.setAttribute('aria-pressed', c.getAttribute('data-t') === timeInput.value ? 'true' : 'false');
+    });
+  }
+
+  prevM.addEventListener('click', function () {
+    view.m--; if (view.m < 0) { view.m = 11; view.y--; }
+    renderCal();
+  });
+  nextM.addEventListener('click', function () {
+    view.m++; if (view.m > 11) { view.m = 0; view.y++; }
+    renderCal();
+  });
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-d]') : null;
+    if (!b || b.disabled) return;
+    sel = { y: view.y, m: view.m, d: parseInt(b.getAttribute('data-d'), 10) };
+    renderCal();
+    summary();
+  });
+  Array.prototype.forEach.call(chips, function (c) {
+    c.addEventListener('click', function () {
+      timeInput.value = c.getAttribute('data-t');
+      syncChips();
+      summary();
     });
   });
+  timeInput.addEventListener('input', function () { syncChips(); summary(); });
+  toFood.addEventListener('click', function () { show(pick, food, 'foodTitle'); });
+
+  /* ---------- 第四页：吃什么 ---------- */
+  var foodChoice = null;
+  var foodBtns = document.querySelectorAll('.food');
+  var otherWrap = $('otherWrap'), otherInput = $('otherInput'), toFinal = $('toFinal');
+
+  function foodValue() {
+    if (foodChoice === '其他') return otherInput.value.trim();
+    return foodChoice || '';
+  }
+  function updateFoodBtn() { toFinal.disabled = !foodValue(); }
+
+  Array.prototype.forEach.call(foodBtns, function (b) {
+    b.addEventListener('click', function () {
+      foodChoice = b.getAttribute('data-f');
+      Array.prototype.forEach.call(foodBtns, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      otherWrap.hidden = foodChoice !== '其他';
+      if (foodChoice === '其他') otherInput.focus({ preventScroll: false });
+      updateFoodBtn();
+    });
+  });
+  otherInput.addEventListener('input', updateFoodBtn);
+
+  toFinal.addEventListener('click', function () {
+    $('fDate').textContent = dateText();
+    $('fTime').textContent = timeInput.value;
+    $('fFood').textContent = foodValue();
+    show(food, fin, 'finalTitle');
+  });
+
+  /* ---------- 第五页：生成卡片 ---------- */
+  var overlay = $('cardOverlay'), cardImg = $('cardImg');
+  var shareBtn = $('shareBtn'), saveBtn = $('saveBtn'), closeCard = $('closeCard'), makeBtn = $('makeCard');
+  var cardBlob = null, cardUrl = null;
+  var HEART_PATH = 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z';
+  var F_DISPLAY = '"ZCOOL KuaiLe","Ma Shan Zheng","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+  var F_BODY = '"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif';
+
+  function roundRect(x, px, py, w, h, r) {
+    x.beginPath();
+    x.moveTo(px + r, py);
+    x.arcTo(px + w, py, px + w, py + h, r);
+    x.arcTo(px + w, py + h, px, py + h, r);
+    x.arcTo(px, py + h, px, py, r);
+    x.arcTo(px, py, px + w, py, r);
+    x.closePath();
+  }
+  function drawHeart(x, cx, cy, size, color, alpha) {
+    x.save();
+    x.globalAlpha = alpha == null ? 1 : alpha;
+    x.fillStyle = color;
+    x.translate(cx - size / 2, cy - size / 2);
+    x.scale(size / 24, size / 24);
+    x.fill(new Path2D(HEART_PATH));
+    x.restore();
+  }
+  function fitFont(x, text, size, maxW, family, weight) {
+    while (size > 26) {
+      x.font = weight + ' ' + size + 'px ' + family;
+      if (x.measureText(text).width <= maxW) break;
+      size -= 2;
+    }
+    x.font = weight + ' ' + size + 'px ' + family;
+  }
+
+  async function drawCard() {
+    var data = [
+      ['日期', dateText()],
+      ['时间', timeInput.value],
+      ['想吃', foodValue()]
+    ];
+    var W = 900, H = 1380;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    try {
+      if (document.fonts && document.fonts.load) {
+        await Promise.race([
+          document.fonts.load('48px "ZCOOL KuaiLe"', '很期待我们的约会'),
+          new Promise(function (r) { setTimeout(r, 1500); })
+        ]);
+      }
+    } catch (err) {}
+
+    var INK = '#5c1a34', SOFT = '#8f4a63', ACC = '#e63e6d', CARD = '#fff7f9', LINE = '#f2aac1';
+
+    var g = x.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#ffe4ec');
+    g.addColorStop(1, '#ffc6d8');
+    x.fillStyle = g;
+    x.fillRect(0, 0, W, H);
+
+    [[90, 120, 70, 0.16], [810, 90, 50, 0.2], [770, 340, 90, 0.14], [60, 560, 56, 0.18],
+     [850, 650, 64, 0.16], [110, 920, 80, 0.14], [790, 990, 56, 0.2], [70, 1260, 60, 0.18],
+     [830, 1280, 84, 0.14], [450, 1330, 40, 0.18]].forEach(function (h) { drawHeart(x, h[0], h[1], h[2], ACC, h[3]); });
+
+    x.save();
+    x.shadowColor = 'rgba(230,62,109,0.35)';
+    x.shadowBlur = 30;
+    x.shadowOffsetY = 12;
+    drawHeart(x, 450, 190, 150, ACC, 1);
+    x.restore();
+
+    x.textBaseline = 'alphabetic';
+    x.font = '78px ' + F_DISPLAY;
+    var p1 = '很期待我们的', p2 = '约会';
+    var w1 = x.measureText(p1).width, w2 = x.measureText(p2).width;
+    var sx = (W - w1 - w2) / 2;
+    x.textAlign = 'left';
+    x.fillStyle = INK;
+    x.fillText(p1, sx, 360);
+    x.fillStyle = ACC;
+    x.fillText(p2, sx + w1, 360);
+
+    var py = 460, ph = 620;
+    x.save();
+    x.shadowColor = 'rgba(230,62,109,0.2)';
+    x.shadowBlur = 40;
+    x.shadowOffsetY = 16;
+    roundRect(x, 70, py, 760, ph, 44);
+    x.fillStyle = CARD;
+    x.fill();
+    x.restore();
+    roundRect(x, 70, py, 760, ph, 44);
+    x.strokeStyle = LINE;
+    x.lineWidth = 4;
+    x.setLineDash([14, 12]);
+    x.stroke();
+
+    x.textAlign = 'center';
+    data.forEach(function (row, i) {
+      var top = py + 50 + i * 190;
+      x.fillStyle = SOFT;
+      x.font = '500 28px ' + F_BODY;
+      if ('letterSpacing' in x) x.letterSpacing = '8px';
+      x.fillText(row[0], 450, top + 40);
+      if ('letterSpacing' in x) x.letterSpacing = '0px';
+      x.fillStyle = INK;
+      fitFont(x, row[1], 62, 640, F_DISPLAY, '');
+      x.fillText(row[1], 450, top + 115);
+      if (i < 2) {
+        x.beginPath();
+        x.moveTo(130, top + 160);
+        x.lineTo(770, top + 160);
+        x.strokeStyle = LINE;
+        x.lineWidth = 4;
+        x.setLineDash([14, 12]);
+        x.stroke();
+      }
+    });
+    x.setLineDash([]);
+
+    x.fillStyle = SOFT;
+    x.font = '500 34px ' + F_BODY;
+    x.fillText('和你见面这件事，光想想就很开心', 450, 1180);
+    drawHeart(x, 390, 1260, 36, ACC, 0.85);
+    drawHeart(x, 450, 1260, 44, ACC, 1);
+    drawHeart(x, 510, 1260, 36, ACC, 0.85);
+
+    return new Promise(function (resolve) { c.toBlob(resolve, 'image/png'); });
+  }
+
+  function openCard(blob) {
+    cardBlob = blob;
+    if (cardUrl) URL.revokeObjectURL(cardUrl);
+    cardUrl = URL.createObjectURL(blob);
+    cardImg.src = cardUrl;
+    var canShare = false;
+    try {
+      var f = new File([blob], '约会卡片.png', { type: 'image/png' });
+      canShare = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [f] }));
+    } catch (err) {}
+    shareBtn.hidden = !canShare;
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeCard.focus();
+  }
+  function closeOverlay() {
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  makeBtn.addEventListener('click', function () {
+    makeBtn.disabled = true;
+    makeBtn.textContent = '生成中…';
+    drawCard().then(function (blob) {
+      if (blob) openCard(blob);
+    }).catch(function () {}).then(function () {
+      makeBtn.disabled = false;
+      makeBtn.textContent = '生成约会卡片';
+    });
+  });
+
+  saveBtn.addEventListener('click', function () {
+    if (!cardUrl) return;
+    var a = document.createElement('a');
+    a.href = cardUrl;
+    a.download = '约会卡片.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+  shareBtn.addEventListener('click', function () {
+    if (!cardBlob) return;
+    try {
+      var f = new File([cardBlob], '约会卡片.png', { type: 'image/png' });
+      navigator.share({ files: [f], title: '约会卡片' }).catch(function () {});
+    } catch (err) {}
+  });
+  closeCard.addEventListener('click', closeOverlay);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeOverlay(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeOverlay(); });
+
+  /* ---------- 重新填写 ---------- */
+  $('redo').addEventListener('click', function () {
+    sel = null;
+    view = { y: today.getFullYear(), m: today.getMonth() };
+    timeInput.value = DEFAULT_TIME;
+    foodChoice = null;
+    otherInput.value = '';
+    otherWrap.hidden = true;
+    Array.prototype.forEach.call(foodBtns, function (x) { x.setAttribute('aria-pressed', 'false'); });
+    renderCal();
+    syncChips();
+    summary();
+    updateFoodBtn();
+    show(fin, thanks, 'thanksTitle');
+  });
+
+  renderCal();
+  syncChips();
+  summary();
+  updateFoodBtn();
 })();
 </script>
-
-</body></html>
+</body>
+</html>
